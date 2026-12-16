@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="f-A f-B f-D f-F f-G f-H f-I f-J f-K">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nickson · Automation Engineer</title>
+<meta name="description" content="Nickson builds tools that let a business run on autopilot: automated pricing, stock, ads and sales tracking for online shops, and release automation at HSBC. Open to remote roles.">
+<meta property="og:title" content="Nickson · Automation Engineer">
+<meta property="og:description" content="I build tools that let a business run on autopilot. Open to remote Automation, DevOps and Data roles.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0b0d12;--bg2:#11141b;--card:#151922;--card2:#1b2030;--text:#e9ecf3;--muted:#9aa3b5;--dim:#6b7488;--line:#262c3a;--accent:#5eead4;--accent2:#818cf8;--warm:#fbbf24;--rose:#fb7185;--ok:#4ade80;--glow:rgba(94,234,212,.15)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f7fb;--bg2:#eef0f6;--card:#ffffff;--card2:#f3f5fa;--text:#141824;--muted:#4f5870;--dim:#7a8299;--line:#dfe3ec;--accent:#0d9488;--accent2:#4f46e5;--warm:#b45309;--rose:#e11d48;--ok:#15803d;--glow:rgba(13,148,136,.10)}}
+:root[data-theme="light"]{--bg:#f6f7fb;--bg2:#eef0f6;--card:#ffffff;--card2:#f3f5fa;--text:#141824;--muted:#4f5870;--dim:#7a8299;--line:#dfe3ec;--accent:#0d9488;--accent2:#4f46e5;--warm:#b45309;--rose:#e11d48;--ok:#15803d;--glow:rgba(13,148,136,.10)}
+:root[data-theme="dark"]{--bg:#0b0d12;--bg2:#11141b;--card:#151922;--card2:#1b2030;--text:#e9ecf3;--muted:#9aa3b5;--dim:#6b7488;--line:#262c3a;--accent:#5eead4;--accent2:#818cf8;--warm:#fbbf24;--rose:#fb7185;--ok:#4ade80;--glow:rgba(94,234,212,.15)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 16px;overflow-x:hidden}
+</style>
+</head>
+<body>
+<style>
+.topbar{position:sticky;top:0;z-index:50;margin:0 -16px;padding:0 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+.topbar.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.topin{max-width:1080px;margin:0 auto;height:60px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.mnav{display:flex;gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;justify-content:flex-end;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.mnav a:hover{color:var(--text);background:var(--card)}
+.mnav a.act{color:var(--text);background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+.mnav a.cta2{color:#06201c;background:var(--accent);font-weight:600}
+.cvb{white-space:nowrap;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+@media (max-width:640px){.mnav{justify-content:flex-start}.topin{gap:8px}.cvb{padding:6px 10px;font-size:13px}}
+section[id]{scroll-margin-top:76px}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+</style>
+<div class="topbar" id="topbar">
+<div class="topin">
+<a class="brand" href="#top"><span style="color:var(--accent)">●</span> Nickson</a>
+<nav class="mnav" id="mnav" aria-label="Sections">
+<a href="#demo">Try it</a>
+<a href="#work">My work</a>
+<a href="#hsbc">HSBC</a>
+<a href="#system">How it connects</a>
+<a href="#skills">Skills</a>
+<a href="#contact" class="cta2">Contact</a>
+</nav>
+<button class="tbtn" id="jumpBtn" type="button" title="Jump to a section (press /)" aria-label="Jump to a section"><span aria-hidden="true" style="opacity:.7">⌕</span> <kbd id="jumpKey">⌘K</kbd></button>
+<button class="tbtn" id="themeBtn" type="button" title="Switch light or dark" aria-label="Switch light or dark"><span id="themeIco">☾</span></button>
+<a class="cvb" href="#cvm" data-cv>CV</a>
+</div>
+<div id="prog"></div>
+</div>
+<style>
+/* option tags + shared */
+.tbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;height:34px;min-width:34px;padding:0 11px;white-space:nowrap}
+#themeBtn{padding:0;width:34px;font-size:15px}
+.tbtn kbd{font:inherit;font-size:12px}
+.tbtn:hover{color:var(--text);border-color:var(--accent)}
+@media (max-width:640px){#jumpBtn{display:none}}
+/* top bar fixes: no faded edges, even heights */
+.mnav{mask-image:none!important;-webkit-mask-image:none!important;align-items:center;justify-content:flex-start!important}
+.mnav a:first-child{margin-left:auto}
+.mnav a{height:34px;display:inline-flex;align-items:center;padding:0 12px}
+.mnav a.cta2{margin-left:4px}
+.cvb{flex:none;height:34px;display:inline-flex;align-items:center;padding:0 13px}
+@media (max-width:640px){.mnav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)!important;mask-image:linear-gradient(90deg,#000 85%,transparent)!important}}
+/* B: spotlight hero */
+.hero{position:relative;margin:0 -16px;padding:0 16px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--muted) 35%,transparent) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(260px 260px at var(--mx,70%) var(--my,30%),#000 0%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(260px 260px at var(--mx,70%) var(--my,30%),#000 0%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.08) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 320px at var(--mx,70%) var(--my,30%),var(--glow),transparent 70%)}
+html:not(.f-B) .hero::before,html:not(.f-B) .hero::after{display:none}
+.hgrid{max-width:1080px;margin:0 auto;padding:56px 0 40px}
+/* A: rotating phrase, all phrases share one grid cell so nothing moves */
+.rotw{display:grid}
+.rp{grid-area:1/1;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(.3em);filter:blur(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1),filter .5s ease;pointer-events:none}
+.rp.on{opacity:1;transform:none;filter:none}
+.rp.off{transform:translateY(-.3em)}
+/* F: quick facts */
+.facts{position:relative;max-width:1080px;margin:0 auto 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px}
+.facts>div{background:var(--card);padding:12px 14px}
+.facts>div:first-of-type{border-radius:13px 0 0 13px}.facts>div:last-of-type{border-radius:0 13px 13px 0}
+.facts small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.facts b{font-size:15px}
+@media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.facts>div{border-radius:0!important}}
+html:not(.f-F) .facts{display:none}
+/* J: tool strip */
+.marq{position:relative;max-width:1080px;margin:0 auto 44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq:hover .tr{animation-play-state:paused}
+.marq span{white-space:nowrap;margin-right:10px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px}
+@keyframes mq{to{transform:translateX(-50%)}}
+html:not(.f-J) .marq{display:none}
+.marqwrap{position:relative;max-width:1080px;margin:0 auto}
+@media (prefers-reduced-motion: reduce){.marq .tr{animation:none;flex-wrap:wrap;width:auto}}
+</style>
+<header id="top" class="hero">
+<div class="hgrid">
+<div style="position:relative">
+<div style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted);background:var(--card)"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block"></span>Automation Engineer · open to remote work · Jakarta</div>
+<h1 style="position:relative;margin:22px 0 14px;font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.04em;max-width:880px">I build tools that let a business <span class="rotw" id="rot"><span class="rp on">run on autopilot.</span><span class="rp" aria-hidden="true">price itself.</span><span class="rp" aria-hidden="true">never run out of stock.</span><span class="rp" aria-hidden="true">stop wasting ad money.</span><span class="rp" aria-hidden="true">release software safely.</span></span></h1>
+<p style="margin:0;max-width:580px;color:var(--muted);font-size:19px">I built the systems behind two online shops. They track sales, set prices, manage ads and warn me before stock runs out. In my day job at HSBC, I automate software releases, security certificates and system updates.</p>
+<div style="display:flex;gap:10px;margin-top:28px;flex-wrap:wrap">
+<a href="#demo" style="background:var(--accent);color:#06201c;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600">Try one of my tools</a>
+<a href="#work" style="border:1px solid var(--line);color:var(--text);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--card)">See my work</a>
+<a href="#cvm" data-cv style="border:1px solid var(--line);color:var(--text);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;background:var(--card)">View my CV</a></div>
+<p style="margin:18px 0 0;color:var(--dim);font-size:14px">Looking for: Automation · DevOps · Data roles, remote</p>
+</div>
+</div>
+<div class="facts" aria-label="Quick facts">
+<div><small>Based in</small><b>Jakarta · <span id="jkt">UTC+7</span></b></div>
+<div><small>Works</small><b>Remote, any country</b></div>
+<div><small>Degree</small><b>Computer Science · Oregon State, USA</b></div>
+<div><small>Now</small><b>Cloud &amp; DevOps Engineer at HSBC</b></div>
+</div>
+<style>
+.edu{max-width:1080px;margin:0 auto 30px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--warm) 45%,var(--line));background:radial-gradient(ellipse at left,color-mix(in srgb,var(--warm) 16%,transparent),transparent 70%),var(--card)}
+.edu .cap{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:color-mix(in srgb,var(--warm) 20%,var(--card2))}
+.edu small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);font-weight:700}
+.edu h3{margin:2px 0 2px;font-size:clamp(20px,3vw,26px);letter-spacing:-.02em}
+.edu p{margin:0;color:var(--muted);font-size:15px}
+.edu .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.edu .chips span{white-space:nowrap;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2)}
+.edu .chips .gold{color:#1a1200;background:var(--warm);border-color:transparent}
+@media (max-width:720px){.edu{grid-template-columns:auto 1fr}.edu .chips{grid-column:1/-1;justify-content:flex-start}}
+</style>
+<div class="edu" aria-label="Education">
+<div class="cap" aria-hidden="true">🎓</div>
+<div><small>Educated in the United States 🇺🇸</small><h3>Oregon State University, USA</h3><p>Bachelor of Science in Computer Science, focus in Artificial Intelligence · Corvallis, Oregon</p></div>
+<div class="chips"><span class="gold">Cum Laude</span><span>GPA 3.63 / 4.00</span><span>2022 – 2024</span></div>
+</div>
+<div class="marqwrap">
+<div class="marq" aria-label="Tools I use"><div class="tr">
+<span>CI/CD pipelines</span><span>SSL certificate automation</span><span>Automated patching</span><span>HashiCorp Vault</span><span>Google Sheets</span><span>Apps Script</span><span>Shopee data</span><span>TikTok Shop app</span><span>Dashboards</span><span>Scheduled jobs</span><span>AI assistants</span><span>Data cleaning</span>
+<span aria-hidden="true">CI/CD pipelines</span><span aria-hidden="true">SSL certificate automation</span><span aria-hidden="true">Automated patching</span><span aria-hidden="true">HashiCorp Vault</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Apps Script</span><span aria-hidden="true">Shopee data</span><span aria-hidden="true">TikTok Shop app</span><span aria-hidden="true">Dashboards</span><span aria-hidden="true">Scheduled jobs</span><span aria-hidden="true">AI assistants</span><span aria-hidden="true">Data cleaning</span>
+</div></div></div>
+</header>
+
+<style>
+/* D: scroll tour of the dashboard */
+.zoom{position:relative;height:420vh;margin:0 -16px}
+.zoom .stick{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;place-items:center;overflow:hidden;padding:0 16px}
+.zin{width:100%;max-width:1080px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:44px;align-items:center}
+@media (max-width:900px){.zin{grid-template-columns:1fr;gap:14px;align-content:center}}
+.ztext h2{margin:0 0 6px;font-size:clamp(24px,3.6vw,38px);letter-spacing:-.03em;line-height:1.1}
+.ztext .zsub{margin:0 0 18px;color:var(--muted)}
+.zsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zs{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px;border-radius:14px;border:1px solid transparent;cursor:pointer;opacity:.45;transition:opacity .35s,background .35s,border-color .35s}
+.zs i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--muted);transition:background .35s,color .35s}
+.zs b{display:block;font-size:16px;line-height:1.3}
+.zs span{display:block;font-size:14px;color:var(--muted);line-height:1.45;max-height:0;overflow:hidden;transition:max-height .45s ease}
+.zs.on{opacity:1;background:var(--card);border-color:var(--line)}
+.zs.on i{background:var(--accent);color:#06201c;border-color:transparent}
+.zs.on span{max-height:120px;margin-top:3px}
+.zs.done{opacity:.75}.zs.done i{color:var(--accent)}
+@media (max-width:900px){.zs{display:none}.zs.on{display:grid}.ztext .zsub{display:none}.ztext h2{font-size:22px;margin-bottom:10px}}
+.zfoot{margin:12px 2px 0;font-size:12px;color:var(--dim)}
+.lap{width:min(100%,calc((100vh - 170px)*1.5));margin:0 auto;transform-origin:50% 30%;transform:perspective(1400px) rotateX(calc(var(--zp,1)*0deg + (1 - var(--zp,1))*24deg)) scale(calc(.62 + var(--zp,1)*.38));will-change:transform}
+.lscr{background:#0a0c10;border:10px solid #1d2230;border-bottom-width:14px;border-radius:16px 16px 6px 6px;aspect-ratio:16/10;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
+.lbase{height:14px;margin:0 -6%;background:linear-gradient(#2a3040,#161a24);border-radius:0 0 18px 18px}
+.dash{height:100%;padding:3%;display:grid;grid-template-rows:auto auto 1fr;gap:3%;color:#e9ecf3;font-size:clamp(8px,1.3vw,13px)}
+.dtop{display:flex;justify-content:space-between;align-items:center;color:#9aa3b5}
+.dtop b{color:#e9ecf3}
+.dk{display:grid;grid-template-columns:repeat(4,1fr);gap:3%}
+.dk div{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:6% 8%}
+.dk small{display:block;color:#6b7488;font-size:.8em}
+.dk b{font-size:1.5em}
+.dmain{display:grid;grid-template-columns:1.6fr 1fr;gap:3%;min-height:0}
+.dch{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:4%;display:flex;align-items:flex-end;gap:3%}
+.dch i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#5eead4,#818cf8);height:calc(var(--h)*var(--zp,1))}
+.dal{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:5%;display:grid;gap:6%;align-content:start}
+.dal div{border-radius:6px;padding:5% 7%;background:#1b2030;font-size:.9em}
+.dal .r{border-left:3px solid #fb7185}.dal .g{border-left:3px solid #4ade80}.dal .y{border-left:3px solid #fbbf24}
+/* tour highlights */
+.dash [data-s]{transition:opacity .4s,box-shadow .4s}
+.zoom[data-step="1"] .dash [data-s]:not([data-s~="1"]),.zoom[data-step="2"] .dash [data-s]:not([data-s~="2"]),.zoom[data-step="3"] .dash [data-s]:not([data-s~="3"]),.zoom[data-step="4"] .dash [data-s]:not([data-s~="4"]){opacity:.2}
+.zoom[data-step="1"] .dash [data-s~="1"],.zoom[data-step="2"] .dash [data-s~="2"],.zoom[data-step="3"] .dash [data-s~="3"],.zoom[data-step="4"] .dash [data-s~="4"]{box-shadow:0 0 0 2px #5eead4,0 0 28px rgba(94,234,212,.45);border-radius:8px}
+html:not(.f-D) .zoom{display:none}
+@media (prefers-reduced-motion: reduce){.zoom{height:auto}.zoom .stick{position:static;height:auto;padding:60px 16px}.lap{transform:none}.zs,.zs.on{display:grid;opacity:1}.zs span{max-height:none}}
+</style>
+<section class="zoom" id="zoom" aria-label="How my shop dashboard works">
+<div class="stick">
+<div class="zin">
+<div>
+<div class="lap"><div class="lscr"><div class="dash">
+<div class="dtop"><b>My shops this morning</b><span>Updated every hour, on its own</span></div>
+<div class="dk" data-s="1"><div><small>Sales, both shops</small><b>↑ 12%</b></div><div><small>Orders sorted</small><b>148</b></div><div><small>Ad return</small><b>4.1×</b></div><div><small>Items to restock</small><b>3</b></div></div>
+<div class="dmain"><div class="dch" data-s="3"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:71%"></i><i style="--h:66%"></i><i style="--h:84%"></i><i style="--h:77%"></i><i style="--h:92%"></i></div>
+<div class="dal"><div class="r" data-s="2">Price blocked: would lose money</div><div class="g" data-s="3">Ad budget raised: selling well</div><div class="y" data-s="4">Restock: order this week</div><div class="g" data-s="1">Orders sorted into 2 shops</div></div></div>
+</div></div><div class="lbase"></div></div>
+</div>
+<div class="ztext">
+<p class="eyebrow">My morning, in one screen</p>
+<h2>I open this. Everything on it updated itself.</h2>
+<p class="zsub">Scroll to see what each part does for me.</p>
+<ol class="zsteps" id="zsteps">
+<li class="zs" data-n="1"><i>1</i><div><b>Sales arrive on their own</b><span>Shopee, TikTok and my bank fill this screen every hour. No downloading, no copy and paste.</span></div></li>
+<li class="zs" data-n="2"><i>2</i><div><b>Bad prices get stopped</b><span>Before any price changes, my tool adds up fees, ads and vouchers. If a sale would lose money, it's blocked.</span></div></li>
+<li class="zs" data-n="3"><i>3</i><div><b>Ads adjust themselves</b><span>Every morning, ads that sell get more budget and ads that waste money get paused.</span></div></li>
+<li class="zs" data-n="4"><i>4</i><div><b>Stock never surprises me</b><span>It works out how long each item will last and warns me early, because shipping from China takes 3 months.</span></div></li>
+</ol>
+<p class="zfoot">Example numbers. The real version runs my two shops every day.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--card);padding:20px}
+.kpi b{display:block;font-size:34px;letter-spacing:-.03em}
+.kpi span{color:var(--muted);font-size:13px}
+section.s{padding:88px 0 0}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+h2.t{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.pill{font-size:12px;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.tagl{font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:.04em}
+</style>
+<section class="wrap">
+<div class="kpis">
+<div class="kpi"><b class="cnt" data-to="15">15</b><span>tools in daily use</span></div>
+<div class="kpi"><b class="cnt" data-to="2">2</b><span>businesses run on them</span></div>
+<div class="kpi"><b class="cnt" data-to="9">9</b><span>data sources connected</span></div>
+<div class="kpi"><b><span class="cnt" data-to="24">24</span>×</b><span>updates every day</span></div>
+<div class="kpi"><b class="cnt" data-to="0">0</b><span>spreadsheets copied by hand</span></div>
+</div>
+</section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:4px}
+.field label b{color:var(--text);font-family:ui-monospace,Menlo,monospace;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.ob{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.ob span{font-size:12px;color:var(--dim);display:block}
+.ob b{font-size:22px;font-family:ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+.verdict{border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.verdict.bad{background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose)}
+.bar{height:14px;border-radius:7px;background:var(--card2);overflow:hidden;display:flex;margin:4px 0 8px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;transition:width .2s}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c)}
+</style>
+<section class="wrap s" id="demo">
+<p class="eyebrow">Try it</p>
+<h2 class="t">Will this price make money?</h2>
+<div class="demo">
+<div class="panel">
+<div class="field"><label>Selling price <b id="vP">Rp45.000</b></label><input id="p" type="range" min="10000" max="100000" step="500" value="45000"></div>
+<div class="field"><label>What the product cost me <b id="vC">Rp22.000</b></label><input id="c" type="range" min="2000" max="60000" step="500" value="22000"></div>
+<div class="field"><label>Discount voucher <b id="vV">Rp5.000</b></label><input id="v" type="range" min="0" max="20000" step="500" value="5000"></div>
+<div class="field" style="margin:0"><label>Advertising cost <b id="vA">8%</b></label><input id="a" type="range" min="0" max="30" step="1" value="8"></div>
+</div>
+<div class="panel">
+<div class="out">
+<div class="ob"><span>Profit on this sale</span><b id="oProfit" style="color:var(--ok)">Rp3.410</b></div>
+<div class="ob"><span>Lowest safe price</span><b id="oBE">Rp40.000</b></div>
+</div>
+<div class="bar" id="bar"><i style="width:48.9%;background:var(--accent2)"></i><i style="width:21.4%;background:var(--warm)"></i><i style="width:7.1%;background:var(--rose)"></i><i style="width:3.9%;background:var(--dim)"></i><i style="width:11.1%;background:#94a3b8"></i><i style="width:7.6%;background:var(--ok)"></i></div>
+<div class="legend"><span style="--c:var(--accent2)">Product</span><span style="--c:var(--warm)">Shopee fees</span><span style="--c:var(--rose)">Ads</span><span style="--c:var(--dim)">Shipping &amp; packing</span><span style="--c:#94a3b8">Voucher</span><span style="--c:var(--ok)">Profit</span></div>
+<div class="verdict" id="verdict">✓ Good price: still profitable after every cost</div>
+</div>
+</div>
+<p style="font-size:13px;color:var(--dim);margin:10px 2px 0">My pricing tool runs this same check before it changes any price. The numbers here are examples.</p>
+</section>
+
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.case:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.viz{background:var(--bg2);border-bottom:1px solid var(--line);aspect-ratio:16/8;display:block;width:100%}
+.viz .ln{stroke:var(--line);fill:none}
+.viz .a{fill:var(--accent)}.viz .a2{fill:var(--accent2)}.viz .r{fill:var(--rose)}.viz .w{fill:var(--warm)}
+.viz .sa{stroke:var(--accent);fill:none;stroke-width:2.5}.viz .sr{stroke:var(--rose);fill:none;stroke-width:1.5;stroke-dasharray:5 5}
+.viz .box{fill:var(--card2);stroke:var(--line)}
+.viz text{fill:var(--muted);font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.flowdot{animation:mv 2.4s linear infinite}
+@keyframes mv{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.flowdot{animation:none}}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.res{display:flex;flex-wrap:wrap;gap:6px}
+.res span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--glow);color:var(--accent)}
+.cb details{margin-top:auto;font-size:14px;color:var(--muted)}
+.cb summary{cursor:pointer;color:var(--dim);font-size:13px;list-style:none;padding-top:6px}
+.cb summary::-webkit-details-marker{display:none}
+.cb summary::after{content:" →"}
+.cb details[open] summary::after{content:" ↓"}
+.cb ul{margin:8px 0 0;padding-left:18px}
+.built{margin:8px 0 0;font-size:12px;color:var(--dim)}
+</style>
+<section class="wrap s" id="work">
+<p class="eyebrow">My work</p>
+<h2 class="t">Tools I built for my shops</h2>
+<div class="cases">
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<rect class="box" x="18" y="58" width="78" height="44" rx="8"/><text x="28" y="84">by hand ×</text>
+<line x1="96" y1="80" x2="116" y2="80" stroke="var(--rose)" stroke-width="2" stroke-dasharray="3 4"/>
+<rect class="box" x="120" y="58" width="80" height="44" rx="8"/><text x="138" y="84">Shopee</text>
+<path d="M200,80 L232,80" class="sa"/>
+<rect x="236" y="44" width="68" height="72" rx="8" fill="var(--glow)" stroke="var(--accent)"/>
+<g fill="var(--accent)" opacity=".7"><rect x="246" y="58" width="48" height="6" rx="2"/><rect x="246" y="72" width="36" height="6" rx="2"/><rect x="246" y="86" width="44" height="6" rx="2"/><rect x="246" y="100" width="28" height="6" rx="2"/></g>
+<circle r="4" class="a flowdot" style="offset-path:path('M200,80 L232,80')"/>
+<text x="226" y="136">every hour</text>
+</svg>
+<div class="cb"><span class="tagl">SALES DATA</span><h3>Sales numbers that update themselves every hour</h3>
+<div class="res"><span>9 data sources</span><span>Every hour</span><span>No copy-paste</span></div>
+<details><summary>How it works</summary><ul><li>Pulls sales, stock and ad results straight from Shopee</li><li>Joins them with older records so nothing gets lost</li><li>Keeps passwords and customer details out of the sheet</li></ul><p class="built">Built with: Shopee API, Google Apps Script, Google Sheets</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<line class="ln" x1="20" y1="130" x2="300" y2="130"/>
+<line class="sr" x1="20" y1="104" x2="300" y2="104"/><text x="200" y="120" style="fill:var(--rose)">lowest safe price</text>
+<polyline class="sa" points="20,60 60,72 100,66 140,90 180,98 200,98 240,70 280,52 300,48"/>
+<g class="a"><circle cx="140" cy="90" r="3.5"/><circle cx="180" cy="98" r="3.5"/><circle cx="240" cy="70" r="3.5"/></g>
+<text x="20" y="34">price</text>
+</svg>
+<div class="cb"><span class="tagl">PRICING</span><h3>Prices that adjust themselves but never lose money</h3>
+<div class="res"><span>Never sells at a loss</span><span>Runs by itself</span><span>Used in 2 shops</span></div>
+<details><summary>How it works</summary><ul><li>Works out the real cost of every sale: fees, ads and commissions</li><li>Blocks any price change that would lose money</li><li>Caught a discount voucher that was making some sales unprofitable</li></ul><p class="built">Built with: Google Apps Script, Shopee API</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<line class="ln" x1="20" y1="130" x2="300" y2="130"/>
+<rect class="a" x="34" y="70" width="30" height="60" rx="4"/>
+<rect class="a" x="84" y="50" width="30" height="80" rx="4"/>
+<rect class="a2" x="134" y="88" width="30" height="42" rx="4"/>
+<rect class="a" x="184" y="40" width="30" height="90" rx="4"/>
+<rect class="r" x="234" y="104" width="30" height="26" rx="4" opacity=".85"/>
+<text x="224" y="92" style="fill:var(--rose)">stopped</text>
+<text x="20" y="28">sales from each ad</text>
+</svg>
+<div class="cb"><span class="tagl">ADVERTISING</span><h3>Ads that adjust themselves and stop when they lose money</h3>
+<div class="res"><span>Checks every 3 days</span><span>Stops losing ads</span><span>Daily report</span></div>
+<details><summary>How it works</summary><ul><li>Raises or lowers each ad's daily budget based on its results</li><li>Turns an ad off after two tries that don't help</li><li>Ignores cancelled orders that make ads look better than they are</li></ul><p class="built">Built with: Google Apps Script, Shopee Ads</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<rect class="box" x="18" y="58" width="86" height="44" rx="8"/><text x="30" y="84">TikTok Shop</text>
+<path class="sa" d="M104,80 C160,80 170,44 214,44"/><path class="sa" d="M104,80 C160,80 170,116 214,116" style="stroke:var(--accent2)"/>
+<rect x="216" y="26" width="88" height="36" rx="8" fill="var(--glow)" stroke="var(--accent)"/><text x="228" y="48">Business A</text>
+<rect x="216" y="98" width="88" height="36" rx="8" fill="var(--card2)" stroke="var(--accent2)"/><text x="228" y="120">Business B</text>
+<circle r="4" class="a flowdot" style="offset-path:path('M104,80 C160,80 170,44 214,44')"/>
+<circle r="4" class="a2 flowdot" style="offset-path:path('M104,80 C160,80 170,116 214,116');animation-delay:-1.2s"/>
+</svg>
+<div class="cb"><span class="tagl">ORDERS</span><h3>One TikTok shop, two businesses, sorted automatically</h3>
+<div class="res"><span>My own app</span><span>Sorts every order</span><span>Live since Dec 2026</span></div>
+<details><summary>How it works</summary><ul><li>Connects to TikTok Shop and brings in every order</li><li>Sends each item to the right business's books</li><li>Lets both businesses see their sales side by side</li></ul><p class="built">Built with: TikTok Shop API, Google Sheets</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<line class="ln" x1="20" y1="130" x2="300" y2="130"/>
+<rect x="190" y="20" width="110" height="110" fill="var(--warm)" opacity=".10"/>
+<text x="196" y="38" style="fill:var(--warm)">3 months shipping</text>
+<polyline class="sa" points="20,36 70,52 120,70 170,88 220,108 262,126"/>
+<circle cx="190" cy="95" r="5" class="w"/>
+<text x="110" y="112" style="fill:var(--warm)">order now</text>
+<text x="20" y="28">stock left</text>
+</svg>
+<div class="cb"><span class="tagl">STOCK PLANNING</span><h3>A dashboard that warns me before products run out</h3>
+<div class="res"><span>Predicts sell-out date</span><span>9-page dashboard</span><span>Works on phone</span></div>
+<details><summary>How it works</summary><ul><li>Uses the last 30 days of sales to predict when each item runs out</li><li>Plans around the 3 months stock takes to ship from China</li><li>Sends a short weekly summary and to-do list</li></ul><p class="built">Built with: Google Sheets, JavaScript</p></details></div>
+</article>
+
+</div>
+</section>
+
+<section class="wrap s" id="hsbc">
+<p class="eyebrow">Day job · Cloud &amp; DevOps Engineer at HSBC</p>
+<h2 class="t">Automation I work on at HSBC</h2>
+<div class="cases">
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<rect class="box" x="14" y="60" width="62" height="40" rx="8"/><text x="28" y="84">code</text>
+<rect class="box" x="98" y="60" width="62" height="40" rx="8"/><text x="112" y="84">test</text>
+<rect class="box" x="182" y="60" width="62" height="40" rx="8"/><text x="192" y="84">check</text>
+<rect x="258" y="60" width="50" height="40" rx="8" fill="var(--glow)" stroke="var(--accent)"/><text x="266" y="84">live</text>
+<path d="M76,80 L98,80 M160,80 L182,80 M244,80 L258,80" class="sa"/>
+<circle r="4" class="a flowdot" style="offset-path:path('M20,120 L300,120')"/>
+<line class="ln" x1="20" y1="120" x2="300" y2="120"/>
+<text x="20" y="40">one click to release</text>
+</svg>
+<div class="cb"><span class="tagl">MAIN WORK</span><h3>Software releases that run themselves</h3>
+<div class="res"><span>Fewer manual steps</span><span>Same steps every time</span><span>Internal apps</span></div>
+<details><summary>How it works</summary><ul><li>Builds the automatic path new code takes to go live</li><li>Each release is built, tested and deployed the same way</li><li>Connected to apps that HSBC employees use</li></ul><p class="built">Built with: CI/CD pipelines</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<circle cx="160" cy="80" r="46" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path d="M160,34 A46,46 0 0 1 206,80" class="sa"/><path d="M160,126 A46,46 0 0 1 114,80" class="sa"/>
+<rect x="144" y="74" width="32" height="26" rx="5" fill="var(--glow)" stroke="var(--accent)"/>
+<path d="M150,74 v-8 a10,10 0 0 1 20,0 v8" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="20" y="40">expiring</text><text x="230" y="130">renewed</text>
+</svg>
+<div class="cb"><span class="tagl">SECURITY</span><h3>Security certificates that renew themselves</h3>
+<div class="res"><span>No surprise expiry</span><span>No "Not secure" warnings</span><span>Hands-off</span></div>
+<details><summary>How it works</summary><ul><li>Every secure app needs a certificate that expires on a set date</li><li>The automation renews it before it runs out</li><li>Stops outages caused by a forgotten renewal</li></ul><p class="built">Built with: SSL/TLS certificate automation</p></details></div>
+</article>
+
+<article class="case">
+<svg class="viz" viewBox="0 0 320 160" aria-hidden="true">
+<g class="box"><rect x="30" y="34" width="260" height="96" rx="10"/></g>
+<g fill="var(--line)"><rect x="46" y="52" width="30" height="20" rx="4"/><rect x="86" y="52" width="30" height="20" rx="4"/><rect x="126" y="52" width="30" height="20" rx="4"/><rect x="206" y="52" width="30" height="20" rx="4"/><rect x="246" y="52" width="30" height="20" rx="4"/><rect x="46" y="94" width="30" height="20" rx="4"/><rect x="86" y="94" width="30" height="20" rx="4"/><rect x="166" y="94" width="30" height="20" rx="4"/><rect x="206" y="94" width="30" height="20" rx="4"/><rect x="246" y="94" width="30" height="20" rx="4"/></g>
+<rect x="166" y="52" width="30" height="20" rx="4" class="a"/><rect x="126" y="94" width="30" height="20" rx="4" class="a"/>
+<text x="30" y="24">update night</text>
+</svg>
+<div class="cb"><span class="tagl">SYSTEM UPDATES</span><h3>Security updates scheduled automatically</h3>
+<div class="res"><span>Runs on a schedule</span><span>Less downtime</span><span>Always up to date</span></div>
+<details><summary>How it works</summary><ul><li>Set up software that installs system updates on a planned schedule</li><li>Learned a system another team built and fit it to internal apps</li><li>Keeps machines patched without anyone doing it by hand</li></ul><p class="built">Built with: automated patching tools</p></details></div>
+</article>
+
+</div>
+<p style="margin:14px 2px 0;font-size:13px;color:var(--dim)">Side work: automatic password changes for system accounts with HashiCorp Vault.</p>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.sys{grid-template-columns:1fr}}
+.node{cursor:pointer;outline:none}
+.node rect{fill:var(--card2);stroke:var(--line);stroke-width:1.5;transition:all .2s}
+.node text{fill:var(--text);font-size:13px;font-weight:600}
+.node .k{fill:var(--dim);font-size:10px;font-weight:500;letter-spacing:.08em}
+.node:hover rect,.node:focus rect,.node.on rect{stroke:var(--accent);fill:var(--glow)}
+.edge{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 7;animation:dash 1.4s linear infinite;opacity:.75}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.edge{animation:none}}
+#info h3{margin:6px 0 8px;font-size:20px}
+#info p{color:var(--muted);margin:0 0 12px;font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="wrap s" id="system">
+<p class="eyebrow">How it connects · tap a box</p>
+<h2 class="t">Where the data goes</h2>
+<div class="sys">
+<div class="panel" style="padding:10px">
+<svg viewBox="0 0 640 380" width="100%" role="img" aria-label="Diagram of how the tools connect">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<path class="edge" d="M140,70 C190,70 200,165 240,175" marker-end="url(#ar)"/>
+<path class="edge" d="M140,190 L240,190" marker-end="url(#ar)"/>
+<path class="edge" d="M140,310 C190,310 200,215 240,205" marker-end="url(#ar)"/>
+<path class="edge" d="M400,175 C440,165 440,80 470,75" marker-end="url(#ar)"/>
+<path class="edge" d="M400,190 L470,190" marker-end="url(#ar)"/>
+<path class="edge" d="M400,205 C440,215 440,300 470,305" marker-end="url(#ar)"/>
+<g class="node" data-id="shopee" tabindex="0"><rect x="10" y="40" width="130" height="60" rx="10"/><text x="22" y="62" class="k">COMES FROM</text><text x="22" y="84">Shopee</text></g>
+<g class="node" data-id="tiktok" tabindex="0"><rect x="10" y="160" width="130" height="60" rx="10"/><text x="22" y="182" class="k">COMES FROM</text><text x="22" y="204">TikTok Shop</text></g>
+<g class="node" data-id="manual" tabindex="0"><rect x="10" y="280" width="130" height="60" rx="10"/><text x="22" y="302" class="k">COMES FROM</text><text x="22" y="324">My own entries</text></g>
+<g class="node on" data-id="warehouse" tabindex="0"><rect x="240" y="140" width="160" height="100" rx="12"/><text x="254" y="166" class="k">STORED IN</text><text x="254" y="190">One central sheet</text><text x="254" y="212" class="k">UPDATES HOURLY</text></g>
+<g class="node" data-id="pricing" tabindex="0"><rect x="470" y="45" width="160" height="60" rx="10"/><text x="482" y="67" class="k">DECIDES</text><text x="482" y="89">Prices</text></g>
+<g class="node" data-id="ads" tabindex="0"><rect x="470" y="160" width="160" height="60" rx="10"/><text x="482" y="182" class="k">DECIDES</text><text x="482" y="204">Ad budgets</text></g>
+<g class="node" data-id="bi" tabindex="0"><rect x="470" y="275" width="160" height="60" rx="10"/><text x="482" y="297" class="k">SHOWS</text><text x="482" y="319">Dashboard + alerts</text></g>
+</svg>
+</div>
+<div class="panel" id="info">
+<div class="tagl">STORED IN</div>
+<h3>One central sheet</h3>
+<p>Everything lands in one place every hour, and gets cleaned up so every tool reads the same numbers.</p>
+<div class="stack"><span class="pill">Every hour</span><span class="pill">One source of truth</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.sk h3{margin:0 0 14px;font-size:15px;color:var(--muted);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.bd{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:500}
+.bd i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:12px}
+</style>
+<section class="wrap s" id="skills">
+<p class="eyebrow">Skills</p>
+<h2 class="t">What I'm good at</h2>
+<div class="sk">
+<div class="panel"><h3>Automating IT systems</h3><div class="badges">
+<span class="bd"><i>🚀</i>Automatic software releases</span><span class="bd"><i>🔒</i>Certificate renewals</span><span class="bd"><i>🗓️</i>Scheduled updates</span><span class="bd"><i>🔐</i>Password security</span>
+</div></div>
+<div class="panel"><h3>Making sense of data</h3><div class="badges">
+<span class="bd"><i>📋</i>Spreadsheets</span><span class="bd"><i>📊</i>Dashboards</span><span class="bd"><i>📈</i>Sales forecasts</span><span class="bd"><i>💰</i>Profit math</span>
+</div></div>
+<div class="panel"><h3>Building with AI</h3><div class="badges">
+<span class="bd"><i>⚙️</i>Automation</span><span class="bd"><i>🔗</i>Connecting apps</span><span class="bd"><i>🤖</i>AI coding tools</span><span class="bd"><i>🧭</i>Business problem-solving</span>
+</div></div>
+</div>
+<p style="margin:16px 2px 0;font-size:13px;color:var(--dim)">Tools: CI/CD pipelines · SSL/TLS certificate automation · Automated patching · HashiCorp Vault · Google Sheets · Google Apps Script · JavaScript · Shopee and TikTok Shop APIs · Claude Code · Codex</p>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.tzr{display:grid;grid-template-columns:86px 1fr 34px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.tzr .lab{color:var(--muted)}
+.tzr .ov{font-family:ui-monospace,Menlo,monospace;font-size:13px;text-align:right;color:var(--accent)}
+.day{position:relative;height:18px;background:var(--card2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.day i{position:absolute;top:0;bottom:0;left:37.5%;width:37.5%;background:color-mix(in srgb,var(--accent2) 30%,transparent)}
+.day b{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.85}
+.tzc{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.tzc b{color:var(--accent);font-weight:600}
+.tli{display:grid;grid-template-columns:14px 1fr;gap:14px;margin:12px 0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;box-shadow:0 0 0 5px var(--glow)}
+.tli b{display:block}
+.tli span{color:var(--dim);font-size:13px}
+</style>
+<section class="wrap s" id="remote">
+<div class="two">
+<div class="panel"><p class="eyebrow">Remote ready</p><h3 style="margin:0 0 6px;font-size:20px">Easy to work with from anywhere</h3>
+<p style="margin:0 0 8px;font-size:14px;color:var(--muted)">How much of a normal workday we'd be online together:</p>
+<div class="tzc"><span>🇸🇬 Singapore</span><b>Most of the day</b></div>
+<div class="tzc"><span>🇨🇳 China</span><b>Most of the day</b></div>
+<div class="tzc"><span>🇦🇺 Australia</span><b>Half the day</b></div>
+<div class="tzc"><span>🇬🇧 UK</span><b>A few hours</b></div>
+<div class="tzc"><span>🇺🇸 US</span><b>I'll adjust my hours</b></div>
+</div>
+<div class="panel"><p class="eyebrow">Background</p><h3 style="margin:0 0 6px;font-size:20px">Experience</h3>
+<div class="tli"><span class="dot"></span><div><b>Cloud &amp; DevOps Engineer · HSBC</b><span>Contract role · current</span></div></div>
+<div class="tli"><span class="dot"></span><div><b>Founder of 2 online shops</b><span>Shopee and TikTok Shop</span></div></div>
+<div class="tli"><span class="dot" style="background:var(--warm)"></span><div><b>B.S. Computer Science · Oregon State University</b><span>United States · Cum Laude · focus in Artificial Intelligence · 2024</span></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.cta{margin:88px 0 0;padding:48px 28px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at top left,var(--glow),transparent 60%),var(--card);text-align:center}
+.cta h2{font-size:clamp(30px,5vw,44px);margin:0 0 20px;letter-spacing:-.03em}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btns a{padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+</style>
+<section class="wrap" id="contact">
+<div class="cta" id="cv">
+<h2>Let's work together.</h2>
+<div class="btns">
+<a href="mailto:nicksonedbert@gmail.com" style="background:var(--accent);color:#06201c">Email me</a>
+<a href="#cvm" data-cv style="border:1px solid var(--line);color:var(--text);background:var(--card2)">View my CV</a>
+<a href="https://www.linkedin.com/in/nicksonedbert/" target="_blank" rel="noopener" style="border:1px solid var(--line);color:var(--text);background:var(--card2)">LinkedIn ↗</a>
+</div>
+<p style="margin:16px 0 0;font-size:14px;color:var(--muted)">nicksonedbert@gmail.com</p>
+<p style="margin:6px 0 0;font-size:13px;color:var(--dim)">Jakarta, Indonesia · Remote anywhere</p>
+</div>
+<p style="text-align:center;color:var(--dim);font-size:13px;margin:32px 0 40px">Designed and built by me, with AI as my coding partner.</p>
+</section>
+
+<style>
+/* G: jump menu */
+.jm{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(5,7,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.jm.open{display:flex;animation:jmf .18s ease-out}
+@keyframes jmf{from{opacity:0}}
+.jbox{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden;animation:jmb .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes jmb{from{transform:translateY(-8px) scale(.98);opacity:0}}
+.jbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:17px;padding:16px 18px;outline:none}
+.jl{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.jl li{display:flex;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.jl li span{color:var(--dim);font-size:13px}
+.jl li.sel{background:var(--card2);box-shadow:inset 3px 0 0 var(--accent)}
+.jhint{padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+html:not(.f-G) #jumpBtn{display:none}
+html:not(.f-K) #themeBtn{display:none}
+/* H: fade in on scroll */
+html.f-H .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1)}
+html.f-H .rv.in{opacity:1;transform:none}
+/* I: tilt cards */
+html.f-I .case{transform-style:preserve-3d;will-change:transform}
+</style>
+<style>
+.totop{position:fixed;right:16px;bottom:16px;z-index:80;width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--card);color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.3);display:grid;place-items:center;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-2px)}
+.totop svg{position:absolute;inset:0;width:48px;height:48px;transform:rotate(-90deg)}
+.totop circle{fill:none;stroke-width:3}
+.totop .trk{stroke:var(--line)}
+.totop .bar2{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:calc(132 - 132*var(--sp,0))}
+.totop span{position:relative;font-size:20px;font-weight:700;line-height:1}
+</style>
+<style>
+.cvm{position:fixed;inset:0;z-index:95;display:none;justify-content:center;align-items:flex-start;padding:5vh 14px;overflow:auto;background:rgba(5,7,10,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cvm.open{display:flex}
+.cvd{width:min(760px,100%);background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);overflow:hidden}
+.cvbar{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card2)}
+.cvbar b{flex:1;font-size:15px}
+.cvbar a,.cvbar button{font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.cvbar a{background:var(--accent);color:#06201c;border-color:transparent}
+.cvbody{padding:26px 28px 30px;font-size:14.5px;line-height:1.55}
+.cvbody h2{margin:0;font-size:28px;letter-spacing:-.02em}
+.cvbody .ln{margin:4px 0 0;color:var(--muted);font-size:14px}
+.cvbody h4{margin:24px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cvbody .it{margin:0 0 14px}
+.cvbody .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cvbody .hd span{color:var(--dim);font-size:13px}
+.cvbody .sub{color:var(--muted);font-size:13.5px}
+.cvbody ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.cvbody .hl{border:1px solid color-mix(in srgb,var(--warm) 45%,var(--line));background:color-mix(in srgb,var(--warm) 8%,transparent);border-radius:12px;padding:12px 14px}
+.cvbody table{border-collapse:collapse;width:100%}
+.cvbody td{padding:4px 0;vertical-align:top;color:var(--muted)}
+.cvbody td:first-child{color:var(--text);font-weight:600;padding-right:14px;white-space:nowrap}
+@media (max-width:560px){.cvbody{padding:20px 18px}.cvbody td:first-child{white-space:normal}}
+</style>
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="My CV">
+<div class="cvd">
+<div class="cvbar"><b>My CV</b><a href="Nickson_Wang_CV.pdf" download="Nickson_Wang_CV.pdf">Download PDF</a><button type="button" id="cvClose" aria-label="Close">✕</button></div>
+<div class="cvbody">
+<h2>Nickson Wang</h2>
+<p class="ln">nicksonedbert@gmail.com · <a href="https://www.linkedin.com/in/nicksonedbert/" target="_blank" rel="noopener" style="color:var(--accent)">LinkedIn</a></p>
+<h4>Education</h4>
+<div class="it hl"><div class="hd"><b>Oregon State University</b><span>Jan 2022 – Sep 2024</span></div>
+<div class="sub">Bachelor of Science in Computer Science, focus in Artificial Intelligence · Corvallis, Oregon, USA</div>
+<ul><li>GPA 3.63 / 4.00 (Cum Laude)</li></ul></div>
+<div class="it"><div class="hd"><b>Neusoft Institute</b><span>Sep 2019 – Jun 2021</span></div>
+<div class="sub">Associate's Degree in Software Engineering · Foshan, China</div></div>
+<h4>Work experience</h4>
+<div class="it"><div class="hd"><b>HSBC · Cloud &amp; DevOps Engineer</b><span>Jun 2026 – Present · Jakarta</span></div>
+<ul><li>Built automated CI/CD build pipelines on Jenkins for standard deployments across on-premises and cloud servers.</li>
+<li>Led a legacy financial database migration, moving SQL Server stored procedures and SSIS packages into VB.NET and MS Access workflows.</li>
+<li>Automated code quality and compliance checks with SonarQube, Sonatype and CyberFlows.</li></ul></div>
+<div class="it"><div class="hd"><b>HP Inc. · Manufacturing Technician</b><span>Nov 2024 – Dec 2025 · Corvallis, OR</span></div>
+<ul><li>Helped improve line efficiency by 10% by streamlining CyberOptics metrology processes with cross-functional teams.</li></ul></div>
+<div class="it"><div class="hd"><b>Parchment · Software Engineer Intern (Full Stack)</b><span>Sep 2023 – Jun 2024 · Remote</span></div>
+<ul><li>Researched full-stack features for a Windows app using .NET and JavaScript, improving UI and responsiveness.</li></ul></div>
+<h4>Projects</h4>
+<div class="it"><b>Secure Payslip Splitter</b> <span class="sub">· JavaScript, HTML, CSS</span>
+<ul><li>A browser-based tool that needs no installation and splits bulk payroll PDFs into password-protected payslips, with live checks to protect sensitive data.</li></ul></div>
+<div class="it"><b>Customer Eligibility Evaluator</b> <span class="sub">· VBA, SQL Server</span>
+<ul><li>Turned old macro workbooks into a light analytics tool that queries SQL Server directly to check customer eligibility.</li></ul></div>
+<div class="it"><b>Template Data Mapper</b> <span class="sub">· Excel VBA</span>
+<ul><li>Macros that clean customer records and format them for bulk messaging templates.</li></ul></div>
+<h4>Skills</h4>
+<table>
+<tr><td>Programming</td><td>SQL Server, Python, VB.NET, VBA, JavaScript</td></tr>
+<tr><td>Data</td><td>SSIS, MS Access, Tableau, Advanced Excel, Power Automate</td></tr>
+<tr><td>Cloud &amp; DevOps</td><td>Jenkins, AWS, CI/CD, Git, Terraform, SonarQube, Sonatype, CyberFlows</td></tr>
+<tr><td>Languages</td><td>English (fluent), Indonesian (native), Chinese (limited working)</td></tr>
+</table>
+<h4>Certifications</h4>
+<ul style="margin:0"><li>AWS Cloud Practitioner (Udemy, Stephane Maarek)</li><li>Responsive Web Design (freeCodeCamp)</li><li>Fundamentals of Accelerated Data Science (NVIDIA DLI)</li></ul>
+</div>
+</div>
+</div>
+<button class="totop" id="toTop" type="button" aria-label="Back to the top" title="Back to the top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="21"/><circle class="bar2" cx="24" cy="24" r="21"/></svg><span aria-hidden="true">↑</span></button>
+<div class="jm" id="jm" role="dialog" aria-modal="true" aria-label="Jump to a section">
+<div class="jbox">
+<input id="jmIn" type="text" placeholder="Where to? Try “pricing” or “HSBC”" autocomplete="off" aria-label="Search sections">
+<ul class="jl" id="jmList"></ul>
+<div class="jhint">↑ ↓ to move · Enter to go · Esc to close</div>
+</div>
+</div>
+
+<script>
+(function(){
+const info={
+shopee:["COMES FROM","Shopee","Every hour, the system collects sales, stock, ad results, reviews and promotions from my Shopee shop.",["Automatic","Every hour"]],
+tiktok:["COMES FROM","TikTok Shop","My own app collects every TikTok order and sorts it into the right business.",["My own app","Auto-sorted"]],
+manual:["COMES FROM","My own entries","A simple phone form for expenses and stock, plus bank emails that are read automatically.",["Phone form","Bank emails"]],
+warehouse:["STORED IN","One central sheet","Everything lands in one place every hour, and gets cleaned up so every tool reads the same numbers.",["Every hour","One source of truth"]],
+pricing:["DECIDES","Prices","Works out the lowest safe price for each product and adjusts prices without ever going below it.",["Never at a loss","Runs by itself"]],
+ads:["DECIDES","Ad budgets","Spends more on ads that sell and switches off ads that keep losing money.",["Checks every 3 days","Stops losers"]],
+bi:["SHOWS","Dashboard and alerts","A phone-friendly dashboard plus a weekly summary that tells me what needs attention.",["Phone-friendly","Weekly summary"]]};
+const box=document.getElementById('info');
+document.querySelectorAll('.node').forEach(n=>{
+ const show=()=>{document.querySelectorAll('.node').forEach(x=>x.classList.remove('on'));n.classList.add('on');const d=info[n.dataset.id];
+ box.innerHTML='<div class="tagl">'+d[0]+'</div><h3>'+d[1]+'</h3><p>'+d[2]+'</p><div class="stack">'+d[3].map(s=>'<span class="pill">'+s+'</span>').join('')+'</div>';};
+ n.addEventListener('click',show);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});
+});
+const rp=x=>(x<0?'-':'')+'Rp'+Math.round(Math.abs(x)).toLocaleString('id-ID');
+const F=.241,FIX=1750,$=id=>document.getElementById(id);
+function calc(){
+ const p=+$('p').value,c=+$('c').value,v=+$('v').value,a=+$('a').value/100;
+ const net=p-v,fees=net*F,ads=net*a,profit=net-c-fees-ads-FIX,be=(c+FIX)/(1-F-a)+v;
+ $('vP').textContent=rp(p);$('vC').textContent=rp(c);$('vV').textContent=rp(v);$('vA').textContent=Math.round(a*100)+'%';
+ $('oProfit').textContent=rp(profit);$('oProfit').style.color=profit<0?'var(--rose)':'var(--ok)';
+ $('oBE').textContent=rp(Math.ceil(be/500)*500);
+ const parts=[c,fees,ads,FIX,v,Math.max(profit,0)],tot=parts.reduce((s,x)=>s+x,0)||1;
+ $('bar').querySelectorAll('i').forEach((el,i)=>el.style.width=(parts[i]/tot*100)+'%');
+ const vd=$('verdict');
+ if(profit<0){vd.className='verdict bad';vd.textContent='✕ Blocked: this sale loses '+rp(-profit);}
+ else if(p<be*1.05){vd.className='verdict bad';vd.textContent='! Warning: barely any profit left';}
+ else{vd.className='verdict';vd.textContent='✓ Good price: still profitable after every cost';}
+}
+['p','c','v','a'].forEach(id=>$(id).addEventListener('input',calc));calc();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.to,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.4});
+ document.querySelectorAll('.cnt').forEach(el=>io.observe(el));
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Sticky menu: shadow, progress line, current section */
+const tb=$('topbar'),pg=$('prog'),links=[...document.querySelectorAll('#mnav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let tick=false;
+function onScroll(){tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ tb.classList.toggle('scrolled',y>8);pg.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
+ let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s;});
+ if(y+innerHeight>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
+ links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('act')){a.classList.toggle('act',on);if(on){const m=a.parentNode;m.scrollLeft=a.offsetLeft-m.offsetLeft-(m.clientWidth-a.offsetWidth)/2;}}});}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+/* ===== Feature options A–K ===== */
+const H=document.documentElement,on=f=>H.classList.contains('f-'+f);
+const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'Asia/Jakarta',hour:'numeric',minute:'2-digit'},o||{}));
+/* A: rotating headline word */
+(function(){const box=$('rot');if(!box)return;const ps=[...box.children];let i=0;
+ const show=n=>{ps.forEach((p,k)=>{p.classList.toggle('on',k===n);p.classList.toggle('off',k===i&&k!==n);p.setAttribute('aria-hidden',k===n?'false':'true');});
+  setTimeout(()=>ps.forEach(p=>p.classList.remove('off')),650);i=n;};
+ setInterval(()=>{if(!on('A')||reduce){if(i!==0)show(0);return;}if(document.hidden)return;show((i+1)%ps.length);},3000);})();
+/* B: spotlight follows the pointer */
+(function(){const hd=$('top');let raf=0,x=0,y=0;
+ hd.addEventListener('pointermove',e=>{if(!on('B'))return;const r=hd.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;hd.style.setProperty('--mx',x+'px');hd.style.setProperty('--my',y+'px');});});})();
+/* F: Jakarta clock */
+(function(){const el=$('jkt');if(!el)return;const t=()=>{el.textContent=jktTime();};t();setInterval(t,30000);})();
+/* D: scroll tour of the dashboard */
+(function(){const z=$('zoom');if(!z)return;const st=[...z.querySelectorAll('.zs')];
+ const S0=.2,SL=.19;/* zoom finishes at 20%, then 4 steps of 19% each */
+ const setStep=n=>{if(z.dataset.step===String(n))return;z.dataset.step=n;st.forEach(s=>{const k=+s.dataset.n;s.classList.toggle('on',k===n);s.classList.toggle('done',n>0&&k<n);});};
+ const span=()=>z.offsetHeight-innerHeight;
+ st.forEach(s=>s.addEventListener('click',()=>{const k=+s.dataset.n;
+  if(reduce){setStep(k);return;}scrollTo({top:z.getBoundingClientRect().top+scrollY+(S0+(k-1)*SL+SL/2)*span(),behavior:'smooth'});}));
+ if(reduce){setStep(1);return;}
+ let rq=0;const up=()=>{rq=0;const r=z.getBoundingClientRect(),sp=r.height-innerHeight;if(sp<=0){z.style.setProperty('--zp',1);return;}
+  const p=Math.max(0,Math.min(1,-r.top/sp));z.style.setProperty('--zp',Math.min(1,p/S0).toFixed(3));
+  setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(up);},{passive:true});addEventListener('resize',up);up();})();
+/* G: jump menu */
+(function(){const m=$('jm'),inp=$('jmIn'),ul=$('jmList');
+ const L=[['Try my pricing tool','#demo','price profit demo try'],['My shop dashboard tour','#zoom','laptop screen overview morning'],['Tools I built for my shops','#work','projects shop sales ads stock orders tiktok shopee'],['Automation at HSBC','#hsbc','job work ci cd certificates ssl patching releases'],['How it all connects','#system','architecture diagram data'],['Skills','#skills','tools tech'],['Experience','#contact','cv resume education oregon'],['Contact me','#contact','email hire linkedin']];
+ let cur=[],sel=0;
+ const draw=()=>{const q=inp.value.toLowerCase().trim();cur=L.filter(x=>!q||(x[0]+' '+x[2]).toLowerCase().includes(q));if(sel>=cur.length)sel=0;
+  ul.innerHTML='';cur.forEach((x,i)=>{const li=document.createElement('li');li.textContent=x[0];const sp=document.createElement('span');sp.textContent='↵';li.appendChild(sp);if(i===sel)li.className='sel';li.addEventListener('click',()=>go(x));ul.appendChild(li);});
+  if(!cur.length){const li=document.createElement('li');li.textContent='Nothing found';ul.appendChild(li);}};
+ const open=()=>{if(!on('G'))return;m.classList.add('open');inp.value='';sel=0;draw();setTimeout(()=>inp.focus(),20);};
+ const close=()=>m.classList.remove('open');
+ const go=x=>{close();const t=document.querySelector(x[1]);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+ $('jumpBtn').addEventListener('click',open);
+ m.addEventListener('click',e=>{if(e.target===m)close();});
+ inp.addEventListener('input',()=>{sel=0;draw();});
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(cur.length-1,sel+1);draw();e.preventDefault();}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);draw();e.preventDefault();}else if(e.key==='Enter'&&cur[sel]){go(cur[sel]);}else if(e.key==='Escape'){close();}});
+ addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey)){e.preventDefault();m.classList.contains('open')?close():open();}
+  else if(e.key==='/'&&!typing){e.preventDefault();open();}
+  else if(e.key==='Escape')close();});
+ if(!/Mac|iPhone|iPad/.test(navigator.platform||''))$('jumpKey').textContent='Ctrl K';})();
+/* H: fade in on scroll */
+(function(){if(reduce||!('IntersectionObserver' in window))return;
+ const els=document.querySelectorAll('section.wrap h2.t, .case, section.wrap .panel, .kpi');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*70+'ms';io.observe(el);});})();
+/* I: 3D tilt on work cards */
+(function(){if(reduce||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ document.querySelectorAll('.case').forEach(c=>{
+  c.addEventListener('pointermove',e=>{if(!on('I'))return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+   c.style.transition='transform .08s';c.style.transform='perspective(900px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg) translateY(-3px)';});
+  c.addEventListener('pointerleave',()=>{c.style.transition='transform .4s';c.style.transform='';});});})();
+/* K: light / dark switch */
+(function(){const b=$('themeBtn'),ic=$('themeIco');
+ const eff=()=>H.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+ const paint=()=>{ic.textContent=eff()==='light'?'☾':'☀';};
+ b.addEventListener('click',()=>{H.dataset.theme=eff()==='light'?'dark':'light';paint();});paint();})();
+/* CV: opens inside the page, with a PDF download */
+(function(){const m=$('cvm');let last=null;
+ const open=()=>{last=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';$('cvClose').focus();};
+ const close=()=>{m.classList.remove('open');document.body.style.overflow='';if(last)last.focus();};
+ document.querySelectorAll('[data-cv]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open();}));
+ $('cvClose').addEventListener('click',close);
+ m.addEventListener('click',e=>{if(e.target===m)close();});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))close();});})();
+/* Back to top button, with a ring that fills as you scroll */
+(function(){const b=$('toTop');let rq=0;
+ const up=()=>{rq=0;const h=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('show',scrollY>500);b.style.setProperty('--sp',h>0?Math.min(1,scrollY/h).toFixed(3):0);};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(up);},{passive:true});up();
+ b.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));})();
+})();
+</script>
+</body>
+</html>
