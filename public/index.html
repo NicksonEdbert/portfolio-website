@@ -38,7 +38,7 @@ section[id]{scroll-margin-top:76px}
 <div class="topbar" id="topbar">
 <div class="topin">
 <a class="brand" href="#top"><span style="color:var(--accent)">●</span> Nickson</a>
-<nav class="mnav" id="mnav" aria-label="Sections">
+<div class="navwrap" id="navwrap"><nav class="mnav" id="mnav" aria-label="Sections">
 <a href="#demo">Try it</a>
 <a href="#work">My work</a>
 <a href="#hsbc">HSBC</a>
@@ -46,6 +46,8 @@ section[id]{scroll-margin-top:76px}
 <a href="#skills">Skills</a>
 <a href="#contact" class="cta2">Contact</a>
 </nav>
+<button class="navmore" id="navmore" type="button" aria-label="Show more menu items" tabindex="-1">›</button>
+</div>
 <button class="tbtn" id="jumpBtn" type="button" title="Jump to a section (press /)" aria-label="Jump to a section"><span aria-hidden="true" style="opacity:.7">⌕</span> <kbd id="jumpKey">⌘K</kbd></button>
 <button class="tbtn" id="themeBtn" type="button" title="Switch light or dark" aria-label="Switch light or dark"><span id="themeIco">☾</span></button>
 <a class="cvb" href="#cvm" data-cv>CV</a>
@@ -66,6 +68,28 @@ section[id]{scroll-margin-top:76px}
 .mnav a.cta2{margin-left:4px}
 .cvb{flex:none;height:34px;display:inline-flex;align-items:center;padding:0 13px}
 @media (max-width:640px){.mnav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)!important;mask-image:linear-gradient(90deg,#000 85%,transparent)!important}}
+/* top menu on phones: own row, pill tabs, edge fades and an arrow when more is hidden */
+.navwrap{position:relative;flex:1;min-width:0;display:flex}
+.navwrap .mnav{flex:1}
+.navmore{display:none}
+@media (max-width:640px){
+ .topin{flex-wrap:wrap;height:auto;padding:10px 0 8px;row-gap:8px}
+ .brand{margin-right:auto}
+ .navwrap{order:9;flex:0 0 100%;margin:0 -16px;padding:0}
+ .navwrap .mnav{-webkit-mask-image:none!important;mask-image:none!important;padding:0 16px;gap:6px;scroll-snap-type:x proximity;scroll-padding:0 16px}
+ .mnav a:first-child{margin-left:0}
+ .mnav a{height:32px;padding:0 13px;font-size:13.5px;color:var(--text);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);scroll-snap-align:start}
+ .mnav a.act{background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+ .mnav a.cta2{margin-left:0;box-shadow:none}
+ .mnav::after{content:"";flex:0 0 40px}
+ .navwrap::before,.navwrap::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+ .navwrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+ .navwrap::after{right:0;background:linear-gradient(270deg,var(--bg) 35%,transparent)}
+ .navwrap.can-l::before,.navwrap.can-r::after{opacity:1}
+ .navmore{display:flex;align-items:center;justify-content:center;position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:18px;line-height:1;padding:0 0 2px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+ .navwrap.can-r .navmore{opacity:1;pointer-events:auto}
+ section[id]{scroll-margin-top:116px}
+}
 /* B: spotlight hero */
 .hero{position:relative;margin:0 -16px;padding:0 16px;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--muted) 35%,transparent) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(260px 260px at var(--mx,70%) var(--my,30%),#000 0%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(260px 260px at var(--mx,70%) var(--my,30%),#000 0%,rgba(0,0,0,.18) 60%,rgba(0,0,0,.08) 100%)}
@@ -703,6 +727,13 @@ function onScroll(){tick=false;const y=scrollY,h=document.documentElement.scroll
  if(y+innerHeight>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1];
  links.forEach(a=>{const on=cur&&a.getAttribute('href')==='#'+cur.id;if(on!==a.classList.contains('act')){a.classList.toggle('act',on);if(on){const m=a.parentNode;m.scrollLeft=a.offsetLeft-m.offsetLeft-(m.clientWidth-a.offsetWidth)/2;}}});}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+/* Phone menu: show fades and arrow when items are hidden; nudge once so it reads as swipeable */
+(function(){const w=$('navwrap'),m=$('mnav'),b=$('navmore');if(!w||!m||!b)return;
+ const upd=()=>{const max=m.scrollWidth-m.clientWidth;w.classList.toggle('can-l',m.scrollLeft>4);w.classList.toggle('can-r',max>4&&m.scrollLeft<max-4);};
+ m.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ b.addEventListener('click',()=>m.scrollBy({left:m.clientWidth*.6,behavior:reduce?'auto':'smooth'}));
+ if(!reduce&&matchMedia('(max-width:640px)').matches)setTimeout(()=>{if(m.scrollLeft<4&&w.classList.contains('can-r'))m.scrollTo({left:60,behavior:'smooth'}),setTimeout(()=>m.scrollTo({left:0,behavior:'smooth'}),650);},900);
+})();
 /* ===== Feature options A–K ===== */
 const H=document.documentElement,on=f=>H.classList.contains('f-'+f);
 const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'Asia/Jakarta',hour:'numeric',minute:'2-digit'},o||{}));
