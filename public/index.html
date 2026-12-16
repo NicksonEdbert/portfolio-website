@@ -219,6 +219,15 @@ html:not(.f-J) .marq{display:none}
  .dal{gap:5px;padding:6px}
  .dal div{padding:5px 8px}
 }
+/* phones: no scroll effect, a normal section with tappable steps */
+@media (max-width:640px){
+ .zoom{height:auto;margin-top:40px}
+ .zoom .stick{position:static;height:auto;overflow:visible;display:block}
+ .lap{transform:none!important}
+ .zs,.zs.on{display:grid}
+ .zs{opacity:.6;padding:10px 12px}
+ .zs.on{opacity:1}
+}
 /* tour highlights */
 .dash [data-s]{transition:opacity .4s,box-shadow .4s}
 .zoom[data-step="1"] .dash [data-s]:not([data-s~="1"]),.zoom[data-step="2"] .dash [data-s]:not([data-s~="2"]),.zoom[data-step="3"] .dash [data-s]:not([data-s~="3"]),.zoom[data-step="4"] .dash [data-s]:not([data-s~="4"]){opacity:.2}
@@ -774,13 +783,13 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
 /* F: Jakarta clock */
 (function(){const el=$('jkt');if(!el)return;const t=()=>{el.textContent=jktTime();};t();setInterval(t,30000);})();
 /* D: scroll tour of the dashboard */
-(function(){const z=$('zoom');if(!z)return;const st=[...z.querySelectorAll('.zs')];
+(function(){const z=$('zoom');if(!z)return;const st=[...z.querySelectorAll('.zs')];const phone=matchMedia('(max-width:640px)').matches;
  const S0=.2,SL=.19;/* zoom finishes at 20%, then 4 steps of 19% each */
  const setStep=n=>{if(z.dataset.step===String(n))return;z.dataset.step=n;st.forEach(s=>{const k=+s.dataset.n;s.classList.toggle('on',k===n);s.classList.toggle('done',n>0&&k<n);});};
  const span=()=>z.offsetHeight-innerHeight;
  st.forEach(s=>s.addEventListener('click',()=>{const k=+s.dataset.n;
-  if(reduce){setStep(k);return;}scrollTo({top:z.getBoundingClientRect().top+scrollY+(S0+(k-1)*SL+SL/2)*span(),behavior:'smooth'});}));
- if(reduce){setStep(1);return;}
+  if(reduce||phone){setStep(k);return;}scrollTo({top:z.getBoundingClientRect().top+scrollY+(S0+(k-1)*SL+SL/2)*span(),behavior:'smooth'});}));
+ if(reduce||phone){z.style.setProperty('--zp',1);setStep(1);return;}
  let rq=0;const up=()=>{rq=0;const r=z.getBoundingClientRect(),sp=r.height-innerHeight;if(sp<=0){z.style.setProperty('--zp',1);return;}
   const p=Math.max(0,Math.min(1,-r.top/sp));z.style.setProperty('--zp',Math.min(1,p/S0).toFixed(3));
   setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));};
