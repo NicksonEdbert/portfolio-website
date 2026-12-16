@@ -202,6 +202,21 @@ html:not(.f-J) .marq{display:none}
 .dal{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:5%;display:grid;gap:6%;align-content:start}
 .dal div{border-radius:6px;padding:5% 7%;background:#1b2030;font-size:.9em}
 .dal .r{border-left:3px solid #fb7185}.dal .g{border-left:3px solid #4ade80}.dal .y{border-left:3px solid #fbbf24}
+/* phones: bigger laptop, readable screen */
+@media (max-width:640px){
+ .zoom .stick{padding:0 10px}
+ .zin{gap:10px}
+ .lap{width:100%;transform:perspective(1400px) rotateX(calc((1 - var(--zp,1))*18deg)) scale(calc(.88 + var(--zp,1)*.12))}
+ .lscr{border-width:6px;border-bottom-width:9px;border-radius:12px 12px 5px 5px;aspect-ratio:1/1}
+ .lbase{height:10px;margin:0 -4%}
+ .dash{font-size:12px;padding:4%;gap:3%}
+ .dk{grid-template-columns:repeat(2,1fr);gap:6px}
+ .dk div{padding:7px 9px}
+ .dk b{font-size:1.45em}
+ .dmain{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ .dal{gap:5px;padding:7px}
+ .dal div{padding:6px 8px}
+}
 /* tour highlights */
 .dash [data-s]{transition:opacity .4s,box-shadow .4s}
 .zoom[data-step="1"] .dash [data-s]:not([data-s~="1"]),.zoom[data-step="2"] .dash [data-s]:not([data-s~="2"]),.zoom[data-step="3"] .dash [data-s]:not([data-s~="3"]),.zoom[data-step="4"] .dash [data-s]:not([data-s~="4"]){opacity:.2}
