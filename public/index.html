@@ -207,15 +207,17 @@ html:not(.f-J) .marq{display:none}
  .zoom .stick{padding:0 10px}
  .zin{gap:10px}
  .lap{width:100%;transform:perspective(1400px) rotateX(calc((1 - var(--zp,1))*18deg)) scale(calc(.88 + var(--zp,1)*.12))}
- .lscr{border-width:6px;border-bottom-width:9px;border-radius:12px 12px 5px 5px;aspect-ratio:1/1}
+ .lscr{border-width:6px;border-bottom-width:9px;border-radius:12px 12px 5px 5px;aspect-ratio:auto}
  .lbase{height:10px;margin:0 -4%}
- .dash{font-size:12px;padding:4%;gap:3%}
+ .dash{height:auto;font-size:12px;padding:10px;gap:8px;display:flex;flex-direction:column}
+ .dtop span{font-size:.85em}
  .dk{grid-template-columns:repeat(2,1fr);gap:6px}
- .dk div{padding:7px 9px}
- .dk b{font-size:1.45em}
- .dmain{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px}
- .dal{gap:5px;padding:7px}
- .dal div{padding:6px 8px}
+ .dk div{padding:6px 9px}
+ .dk b{font-size:1.35em}
+ .dmain{grid-template-columns:1fr;gap:6px}
+ .dch{height:56px;padding:6px 8px}
+ .dal{gap:5px;padding:6px}
+ .dal div{padding:5px 8px}
 }
 /* tour highlights */
 .dash [data-s]{transition:opacity .4s,box-shadow .4s}
