@@ -204,7 +204,7 @@ html:not(.f-J) .marq{display:none}
 .dk b{font-size:1.5em}
 .dmain{display:grid;grid-template-columns:1.6fr 1fr;gap:3%;min-height:0}
 .dch{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:4%;display:flex;align-items:flex-end;gap:3%}
-.dch i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#5eead4,#818cf8);height:calc(var(--h)*var(--zp,1))}
+.dch i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#5eead4,#818cf8);height:var(--h);transform:scaleY(var(--zp,1));transform-origin:50% 100%;will-change:transform}
 .dal{background:#151922;border:1px solid #262c3a;border-radius:8px;padding:5%;display:grid;gap:6%;align-content:start}
 .dal div{border-radius:6px;padding:5% 7%;background:#1b2030;font-size:.9em}
 .dal .r{border-left:3px solid #fb7185}.dal .g{border-left:3px solid #4ade80}.dal .y{border-left:3px solid #fbbf24}
@@ -231,7 +231,7 @@ html:not(.f-J) .marq{display:none}
  .zoom .stick{position:static;height:auto;overflow:visible;display:block}
  .lap{transform:perspective(1400px) rotateX(28deg) scale(.86)!important;opacity:.4;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
  .zoom.inview .lap{transform:none!important;opacity:1}
- .dch i{transition:height 1.1s cubic-bezier(.2,.8,.2,1) .3s}
+ .dch i{transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .3s}
  .zs,.zs.on{display:grid}
  .zs{opacity:.55;padding:10px 12px;position:relative;overflow:hidden}
  .zs.on{opacity:1}
@@ -810,10 +810,15 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
   st.forEach(s=>s.addEventListener('click',()=>{if(vis)restart(+s.dataset.n);}));
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){if(!z.classList.contains('inview')){z.classList.add('inview');z.style.setProperty('--zp',1);restart(1);}else play();}else stop();}),{threshold:.35}).observe(z.querySelector('.lap'));
   return;}
- let rq=0;const up=()=>{rq=0;const r=z.getBoundingClientRect(),sp=r.height-innerHeight;if(sp<=0){z.style.setProperty('--zp',1);return;}
-  const p=Math.max(0,Math.min(1,-r.top/sp));z.style.setProperty('--zp',Math.min(1,p/S0).toFixed(3));
-  setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));};
- addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(up);},{passive:true});addEventListener('resize',up);up();})();
+ /* smooth: ease the laptop toward the scroll position every frame, and move only transforms (no layout work) */
+ const lap=z.querySelector('.lap'),bars=[...z.querySelectorAll('.dch i')];let tgt=0,cur=-1,rq=0,top=0,sp=1;
+ const measure=()=>{top=z.getBoundingClientRect().top+scrollY;sp=Math.max(1,z.offsetHeight-innerHeight);};
+ const paint=v=>{const e=1-Math.pow(1-v,3);lap.style.transform='perspective(1400px) rotateX('+((1-e)*24).toFixed(2)+'deg) scale('+(.62+e*.38).toFixed(4)+') translateZ(0)';
+  const b='scaleY('+e.toFixed(4)+')';bars.forEach(i=>i.style.transform=b);};
+ const tick=()=>{const d=tgt-cur;cur=Math.abs(d)<.0006?tgt:cur+d*.12;paint(cur);rq=cur===tgt?0:requestAnimationFrame(tick);};
+ const up=()=>{const p=Math.max(0,Math.min(1,(scrollY-top)/sp));tgt=Math.min(1,p/S0);
+  setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));if(cur<0){cur=tgt;paint(cur);}else if(!rq)rq=requestAnimationFrame(tick);};
+ addEventListener('scroll',up,{passive:true});addEventListener('resize',()=>{measure();up();});addEventListener('load',()=>{measure();up();});if(window.ResizeObserver)new ResizeObserver(()=>{measure();up();}).observe(document.body);measure();up();})();
 /* G: jump menu */
 (function(){const m=$('jm'),inp=$('jmIn'),ul=$('jmList');
  const L=[['Try my pricing tool','#demo','price profit demo try'],['My shop dashboard tour','#zoom','laptop screen overview morning'],['Tools I built for my shops','#work','projects shop sales ads stock orders tiktok shopee'],['Automation at HSBC','#hsbc','job work ci cd certificates ssl patching releases'],['How it all connects','#system','architecture diagram data'],['Skills','#skills','tools tech'],['Experience','#contact','cv resume education oregon'],['Contact me','#contact','email hire linkedin']];
