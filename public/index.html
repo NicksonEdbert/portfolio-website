@@ -912,7 +912,7 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
    if(bar%2)m2[i].forEach((m,k)=>pluck(m,t+q*(1.5+k*.75),.06,1.2));}
   bar++;};
  const set=v=>{on=v;b.setAttribute('aria-pressed',v);b.title=v?'Pause music':'Play music';b.setAttribute('aria-label',v?'Pause background music':'Play background music');};
- const play=()=>{if(!ctx)init();ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(T===2?.6:.55,t+2);
+ const play=()=>{if(!ctx)init();ctx.resume();const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(T===2?.42:.4,t+2);
   clearInterval(timer);sched();timer=setInterval(sched,BAR*1000);set(true);};
  const stop=()=>{clearInterval(timer);set(false);if(!ctx)return;const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.8);setTimeout(()=>{if(!on)ctx.suspend();},900);};
  b.addEventListener('click',()=>{if(on){userOff=true;stop();}else{userOff=false;play();}});
