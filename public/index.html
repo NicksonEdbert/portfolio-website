@@ -811,14 +811,14 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis){if(!z.classList.contains('inview')){z.classList.add('inview');z.style.setProperty('--zp',1);restart(1);}else play();}else stop();}),{threshold:.35}).observe(z.querySelector('.lap'));
   return;}
  /* smooth: ease the laptop toward the scroll position every frame, and move only transforms (no layout work) */
- const lap=z.querySelector('.lap'),bars=[...z.querySelectorAll('.dch i')];let tgt=0,cur=-1,rq=0,top=0,sp=1;
- const measure=()=>{top=z.getBoundingClientRect().top+scrollY;sp=Math.max(1,z.offsetHeight-innerHeight);};
+ const lap=z.querySelector('.lap'),bars=[...z.querySelectorAll('.dch i')];let tgt=0,cur=-1,rq=0;
  const paint=v=>{const e=1-Math.pow(1-v,3);lap.style.transform='perspective(1400px) rotateX('+((1-e)*24).toFixed(2)+'deg) scale('+(.62+e*.38).toFixed(4)+') translateZ(0)';
   const b='scaleY('+e.toFixed(4)+')';bars.forEach(i=>i.style.transform=b);};
- const tick=()=>{const d=tgt-cur;cur=Math.abs(d)<.0006?tgt:cur+d*.12;paint(cur);rq=cur===tgt?0:requestAnimationFrame(tick);};
- const up=()=>{const p=Math.max(0,Math.min(1,(scrollY-top)/sp));tgt=Math.min(1,p/S0);
-  setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));if(cur<0){cur=tgt;paint(cur);}else if(!rq)rq=requestAnimationFrame(tick);};
- addEventListener('scroll',up,{passive:true});addEventListener('resize',()=>{measure();up();});addEventListener('load',()=>{measure();up();});if(window.ResizeObserver)new ResizeObserver(()=>{measure();up();}).observe(document.body);measure();up();})();
+ const read=()=>{const r=z.getBoundingClientRect(),sp=Math.max(1,r.height-innerHeight),p=Math.max(0,Math.min(1,-r.top/sp));tgt=Math.min(1,p/S0);
+  setStep(p<S0-.02?0:Math.min(4,1+Math.floor((p-S0)/SL)));};
+ const tick=()=>{read();if(cur<0)cur=tgt;const d=tgt-cur;cur=Math.abs(d)<.0006?tgt:cur+d*.14;paint(cur);rq=cur===tgt?0:requestAnimationFrame(tick);};
+ const kick=()=>{if(!rq)rq=requestAnimationFrame(tick);};
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);addEventListener('load',kick);kick();})();
 /* G: jump menu */
 (function(){const m=$('jm'),inp=$('jmIn'),ul=$('jmList');
  const L=[['Try my pricing tool','#demo','price profit demo try'],['My shop dashboard tour','#zoom','laptop screen overview morning'],['Tools I built for my shops','#work','projects shop sales ads stock orders tiktok shopee'],['Automation at HSBC','#hsbc','job work ci cd certificates ssl patching releases'],['How it all connects','#system','architecture diagram data'],['Skills','#skills','tools tech'],['Experience','#contact','cv resume education oregon'],['Contact me','#contact','email hire linkedin']];
