@@ -881,9 +881,9 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
  b.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));})();
 })();
 
-/* music: two original tracks made live in the browser (no audio file, no licence). ?music=2 picks the second. Starts on the visitor's first tap, click or key press, because browsers block sound before that. */
+/* music: two original tracks made live in the browser (no audio file, no licence). Lo-fi is the default; ?music=1 plays Calm. Starts on the visitor's first tap, click or key press, because browsers block sound before that. */
 (function(){const b=document.getElementById('musBtn');if(!b)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC){b.hidden=true;return;}
- const T=new URLSearchParams(location.search).get('music')==='2'?2:1;
+ const T=new URLSearchParams(location.search).get('music')==='1'?1:2;
  let ctx,master,bus,noiseBuf,on=false,userOff=false,timer=0,bar=0;
  const f=m=>440*Math.pow(2,(m-69)/12);
  const init=()=>{ctx=new AC();master=ctx.createGain();master.gain.value=0;
