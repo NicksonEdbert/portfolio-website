@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="f-A f-B f-D f-F f-G f-H f-I f-J f-K">
+<html lang="en" class="f-A f-B f-F f-G f-H f-I f-J f-K">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -824,7 +824,7 @@ const jktTime=o=>new Date().toLocaleTimeString('en-US',Object.assign({timeZone:'
  addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);addEventListener('load',kick);kick();})();
 /* G: jump menu */
 (function(){const m=$('jm'),inp=$('jmIn'),ul=$('jmList');
- const L=[['Try my pricing tool','#demo','price profit demo try'],['My shop dashboard tour','#zoom','laptop screen overview morning'],['Tools I built for my shops','#work','projects shop sales ads stock orders tiktok shopee'],['Automation at HSBC','#hsbc','job work ci cd certificates ssl patching releases'],['How it all connects','#system','architecture diagram data'],['Skills','#skills','tools tech'],['Experience','#contact','cv resume education oregon'],['Contact me','#contact','email hire linkedin']];
+ const L=[['Try my pricing tool','#demo','price profit demo try'],['Tools I built for my shops','#work','projects shop sales ads stock orders tiktok shopee'],['Automation at HSBC','#hsbc','job work ci cd certificates ssl patching releases'],['How it all connects','#system','architecture diagram data'],['Skills','#skills','tools tech'],['Experience','#contact','cv resume education oregon'],['Contact me','#contact','email hire linkedin']];
  let cur=[],sel=0;
  const draw=()=>{const q=inp.value.toLowerCase().trim();cur=L.filter(x=>!q||(x[0]+' '+x[2]).toLowerCase().includes(q));if(sel>=cur.length)sel=0;
   ul.innerHTML='';cur.forEach((x,i)=>{const li=document.createElement('li');li.textContent=x[0];const sp=document.createElement('span');sp.textContent='↵';li.appendChild(sp);if(i===sel)li.className='sel';li.addEventListener('click',()=>go(x));ul.appendChild(li);});
