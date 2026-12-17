@@ -276,10 +276,12 @@ html:not(.f-D) .zoom{display:none}
 
 <style>
 .wrap{max-width:1080px;margin:0 auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.kpi{background:var(--card);padding:20px}
-.kpi b{display:block;font-size:34px;letter-spacing:-.03em}
-.kpi span{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--card);padding:22px 22px 20px}
+.kpi b{display:flex;align-items:baseline;gap:2px;font-size:40px;line-height:1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.kpi b i{font-style:normal;font-size:.6em;font-weight:600;color:var(--accent)}
+.kpi>span{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{grid-column:1/-1}.kpi b{font-size:34px}}
 section.s{padding:88px 0 0}
 .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
 h2.t{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 26px}
@@ -292,8 +294,8 @@ h2.t{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.03em;line-height:1.1;marg
 <div class="kpi"><b class="cnt" data-to="15">15</b><span>tools in daily use</span></div>
 <div class="kpi"><b class="cnt" data-to="2">2</b><span>businesses run on them</span></div>
 <div class="kpi"><b class="cnt" data-to="9">9</b><span>data sources connected</span></div>
-<div class="kpi"><b><span class="cnt" data-to="24">24</span>×</b><span>updates every day</span></div>
-<div class="kpi"><b class="cnt" data-to="0">0</b><span>spreadsheets copied by hand</span></div>
+<div class="kpi"><b><span class="cnt" data-to="24">24</span><i>×</i></b><span>updates a day</span></div>
+<div class="kpi"><b class="cnt" data-to="0">0</b><span>copy-pasting by hand</span></div>
 </div>
 </section>
 
