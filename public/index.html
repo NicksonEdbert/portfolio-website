@@ -180,16 +180,16 @@ html:not(.f-J) .marq{display:none}
 .cos small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:12px}
 .cos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;align-items:center}
 .cos li{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:700;font-size:19px;letter-spacing:-.01em;transition:color .2s}
-.cos li svg{width:26px;height:26px;fill:currentColor;transition:fill .2s}
-.cos li:hover{color:var(--text)}.cos li.hs:hover svg{fill:#DB0011}.cos li.hp:hover svg{fill:#0096D6}
+.cos li img{width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.cos li:hover{color:var(--text)}
 .cos li em{font-style:normal;font-weight:500;font-size:13px;color:var(--dim)}
-@media (max-width:640px){.cos ul{gap:12px 22px}.cos li{font-size:16px}.cos li svg{width:22px;height:22px}}
+@media (max-width:640px){.cos ul{gap:12px 22px}.cos li{font-size:16px}.cos li img{width:26px;height:26px}}
 </style>
 <div class="cos" aria-label="Where I've worked and studied"><small>Where I've worked and studied</small><ul>
-<li class="hs"><svg viewBox="0 0 24 24" role="img" aria-label="HSBC logo"><path d="m24 12.007-5.996 5.997V5.996L24 12.007zm-5.996-6.01H6.01l5.996 6.01 5.997-6.01zM0 12.006l6.01 5.997V5.996L0 12.007zm6.01 5.997h11.994l-5.997-5.997-5.996 5.997z"/></svg>HSBC</li>
-<li class="hp"><svg viewBox="0 0 24 24" role="img" aria-label="HP logo"><path d="M12.0069 24h-.3572l2.459-6.7453h3.3796c.5907 0 1.2364-.4533 1.4424-1.0166l2.6652-7.3085c.4396-1.1952-.2473-2.1706-1.525-2.1706h-4.6983l-3.929 10.798-2.2255 6.127C3.929 22.434 0 17.6806 0 12.007 0 6.498 3.7092 1.8546 8.7647.4396L6.4705 6.759 2.6514 17.2547h2.5415L8.4488 8.339h1.9095l-3.2558 8.9158H9.644l3.0223-8.3251c.4396-1.1952-.2473-2.1706-1.525-2.1706h-2.143l2.459-6.7453C11.636 0 11.8145 0 11.9931 0 18.6285 0 24 5.3715 24 12.007c.0137 6.6216-5.3578 11.993-11.9931 11.993zM19.2742 8.325h-1.9096l-2.6789 7.336h1.9096l2.6789-7.336z"/></svg>HP Inc.</li>
-<li>Parchment</li>
-<li>Oregon State University <em>USA</em></li>
+<li><img src="logos/hsbc.png" alt="" width="30" height="30">HSBC</li>
+<li><img src="logos/hp.png" alt="" width="30" height="30">HP Inc.</li>
+<li><img src="logos/capturedsun.png" alt="" width="30" height="30">Parchment</li>
+<li><img src="logos/osu.png" alt="" width="30" height="30">Oregon State University <em>USA</em></li>
 </ul></div>
 <div class="marqwrap">
 <div class="marq" aria-label="Tools I use"><div class="tr">
@@ -619,6 +619,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tzc{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .tzc b{color:var(--accent);font-weight:600}
 .tli{display:grid;grid-template-columns:14px 1fr;gap:14px;margin:12px 0}
+.tli.lg{grid-template-columns:42px 1fr;align-items:center;margin:14px 0}
+.tli .lgo{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff;display:block}
+.tli .lgo.shop{display:grid;place-items:center;background:var(--card2);font-size:20px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;box-shadow:0 0 0 5px var(--glow)}
 .tli b{display:block}
 .tli span{color:var(--dim);font-size:13px}
@@ -634,11 +637,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <div class="tzc"><span>🇺🇸 US</span><b>I'll adjust my hours</b></div>
 </div>
 <div class="panel"><p class="eyebrow">Background</p><h3 style="margin:0 0 6px;font-size:20px">Experience</h3>
-<div class="tli"><span class="dot"></span><div><b>Cloud &amp; DevOps Engineer · HSBC</b><span>Contract role · current</span></div></div>
-<div class="tli"><span class="dot"></span><div><b>Founder of 2 online shops</b><span>Shopee and TikTok Shop</span></div></div>
-<div class="tli"><span class="dot"></span><div><b>Manufacturing Technician · HP Inc.</b><span>Corvallis, Oregon, USA · 2024 – 2025 · helped raise line efficiency by 10%</span></div></div>
-<div class="tli"><span class="dot"></span><div><b>Software Engineer Intern · Parchment</b><span>Remote · 2023 – 2024 · full-stack work on a Windows app</span></div></div>
-<div class="tli"><span class="dot" style="background:var(--warm)"></span><div><b>B.S. Computer Science · Oregon State University</b><span>United States · Cum Laude · focus in Artificial Intelligence · 2024</span></div></div>
+<div class="tli lg"><img class="lgo" src="logos/hsbc.png" alt="HSBC logo" width="42" height="42" loading="lazy"><div><b>Cloud &amp; DevOps Engineer · HSBC</b><span>Contract role · current</span></div></div>
+<div class="tli lg"><span class="lgo shop" aria-hidden="true">🛍️</span><div><b>Founder of 2 online shops</b><span>Shopee and TikTok Shop</span></div></div>
+<div class="tli lg"><img class="lgo" src="logos/hp.png" alt="HP logo" width="42" height="42" loading="lazy"><div><b>Manufacturing Technician · HP Inc.</b><span>Corvallis, Oregon, USA · 2024 – 2025 · helped raise line efficiency by 10%</span></div></div>
+<div class="tli lg"><img class="lgo" src="logos/capturedsun.png" alt="Captured Sun logo" width="42" height="42" loading="lazy"><div><b>Software Engineer Intern · Parchment</b><span>Captured Sun, Austin, Texas · Remote · 2023 – 2024 · full-stack work on a Windows app</span></div></div>
+<div class="tli lg"><img class="lgo" src="logos/osu.png" alt="Oregon State University logo" width="42" height="42" loading="lazy"><div><b>B.S. Computer Science · Oregon State University</b><span>United States · Cum Laude · focus in Artificial Intelligence · 2024</span></div></div>
 </div>
 </div>
 </section>
